@@ -1,17 +1,23 @@
 import asyncio
-from src.scrapers.devfolio import DevfolioScraper
+import sys
+import os
+
+# Ensures Python can find the 'src' directory when running main.py directly
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+from src.scrapers.devpost import DevpostScraper
 
 async def main():
     print(">_ Starting OpenSpark Bot Engine...")
-    devfolio = DevfolioScraper()
+    devpost = DevpostScraper()
     
-    print(f">_ Fetching live data from {devfolio.base_url}...")
-    raw_html = await devfolio.fetch_raw_data()
+    print(f">_ Fetching live data from {devpost.base_url}...")
+    raw_html = await devpost.fetch_raw_data()
     
     print(">_ Parsing items...")
-    parsed_items = devfolio.parse_data(raw_html)
+    parsed_items = devpost.parse_data(raw_html)
     
-    print(f"\n>_ Successfully extracted {len(parsed_items)} items from Devfolio:")
+    print(f"\n>_ Successfully extracted {len(parsed_items)} items from Devpost:")
     for item in parsed_items[:3]:
         print(f" - {item['title']} | {item['url']}")
 
